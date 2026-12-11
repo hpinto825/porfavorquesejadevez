@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ regiao.NUTS_III }} ({{ regiao.NUTS_II }}){% endblock %}
+{% block content %}
+<h1>Detalhes da Região (NUTS)</h1>
+<div class="info-box">
+    <p><strong>NUTS ID:</strong> {{ regiao.NUTSId }}</p>
+    <p><strong>NUTS II:</strong> {{ regiao.NUTS_II }}</p>
+    <p><strong>NUTS III:</strong> {{ regiao.NUTS_III }}</p>
+</div>
+
+<h2>Distritos nesta Região</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Distrito</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in distritos %}
+        <tr>
+            <td><a href="/distritos/{{ d.CodigoDistrito }}">{{ d.CodigoDistrito }}</a></td>
+            <td><a href="/distritos/{{ d.CodigoDistrito }}">{{ d.Distrito }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><a href="/regioes">&larr; Voltar às Regiões</a></p>
+{% endblock %}

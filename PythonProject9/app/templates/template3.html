@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Consulta 3{% endblock %}
+{% block content %}
+<h1>3 - Cursos com mais de 70% de mulheres</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Mulheres</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td>{{ row.Mulheres }}</td>
+            <td>{{ row.Total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

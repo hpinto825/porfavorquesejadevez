@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Pesquisa{% if q %}: {{ q }}{% endif %}{% endblock %}
+{% block content %}
+<h1>Resultados da Pesquisa</h1>
+
+{% if not q %}
+    <p class="empty-msg">Introduza um termo ou código na barra de pesquisa acima para procurar cursos e/ou áreas.</p>
+{% else %}
+    <div class="info-box">
+        <p><strong>Termo pesquisado:</strong> "{{ q }}"</p>
+        <p><strong>Filtro:</strong>
+            {% if tipo == 'cursos' %}Apenas Cursos
+            {% elif tipo == 'areas' %}Apenas Áreas (Formação, Específicas e Detalhadas)
+            {% else %}Cursos e Áreas{% endif %}
+        </p>
+        <p><strong>Total de resultados encontrados:</strong> {{ total_encontrados }}</p>
+    </div>
+
+    {% if total_encontrados == 0 %}
+        <p class="empty-msg">Não foram encontrados cursos nem áreas correspondentes a "{{ q }}".</p>
+    {% endif %}
+
+    {% if tipo in ('todos', 'cursos') and resultados_cursos %}
+        <h2>Cursos ({{ resultados_cursos|length }})</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Curso</th>
+                    <th>Ciclo</th>
+                    <th>Ano</th>
+                    <th>Unidade Orgânica</th>
+                    <th>Área Detalhada</th>
+                    <th>Total Alunos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in resultados_cursos %}
+                <tr>
+                    <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.CodigoCurso }}</a></td>
+                    <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+                    <td>{{ row.Ciclo }}</td>
+                    <td>{{ row.Ano }}</td>
+                    <td>
+                        {% if row.CodigoUO %}
+                        <a href="/unidades_org/{{ row.CodigoUO }}">{{ row.UnidadeOrg or row.CodigoUO }}</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.CodigoAreaDetalhada %}
+                        <a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.AreaDetalhada or row.CodigoAreaDetalhada }}</a>
+                        {% endif %}
+                    </td>
+                    <td>{{ row.Total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if tipo in ('todos', 'areas') and resultados_areas_formacao %}
+        <h2>Áreas de Formação ({{ resultados_areas_formacao|length }})</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Área de Formação</th>
+                    <th>Áreas Específicas Associadas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in resultados_areas_formacao %}
+                <tr class="{{ 'muted-row' if row.TotalAreasEspecificas == 0 else '' }}">
+                    <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.CodigoArea }}</a></td>
+                    <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area }}</a></td>
+                    <td>
+                        {% if row.TotalAreasEspecificas > 0 %}
+                            <span class="badge badge-ok">{{ row.TotalAreasEspecificas }}</span>
+                        {% else %}
+                            <span class="badge badge-zero">0 (sem registos)</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if tipo in ('todos', 'areas') and resultados_areas_especificas %}
+        <h2>Áreas Específicas ({{ resultados_areas_especificas|length }})</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Área Específica</th>
+                    <th>Área de Formação</th>
+                    <th>Áreas Detalhadas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in resultados_areas_especificas %}
+                <tr class="{{ 'muted-row' if row.TotalAreasDetalhadas == 0 else '' }}">
+                    <td><a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.CodigoAreaEspecifica }}</a></td>
+                    <td><a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.AreaEspecifica }}</a></td>
+                    <td>
+                        {% if row.CodigoArea %}
+                        <a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area or row.CodigoArea }}</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.TotalAreasDetalhadas > 0 %}
+                            <span class="badge badge-ok">{{ row.TotalAreasDetalhadas }}</span>
+                        {% else %}
+                            <span class="badge badge-zero">0 (sem registos)</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if tipo in ('todos', 'areas') and resultados_areas_detalhadas %}
+        <h2>Áreas Detalhadas ({{ resultados_areas_detalhadas|length }})</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Área Detalhada</th>
+                    <th>Área Específica</th>
+                    <th>Cursos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in resultados_areas_detalhadas %}
+                <tr class="{{ 'muted-row' if row.TotalCursos == 0 else '' }}">
+                    <td><a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.CodigoAreaDetalhada }}</a></td>
+                    <td><a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.AreaDetalhada }}</a></td>
+                    <td>
+                        {% if row.CodigoAreaEspecifica %}
+                        <a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.AreaEspecifica or row.CodigoAreaEspecifica }}</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.TotalCursos > 0 %}
+                            <span class="badge badge-ok">{{ row.TotalCursos }}</span>
+                        {% else %}
+                            <span class="badge badge-zero">0 (sem registos)</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endif %}
+
+<p><a href="/">&larr; Voltar ao Início</a></p>
+{% endblock %}

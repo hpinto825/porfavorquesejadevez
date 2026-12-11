@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Base de Dados - Ensino Superior{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 25px; line-height: 1.5; color: #222; }
+        nav { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #ccc; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .nav-links a { text-decoration: none; color: #0056b3; font-weight: bold; }
+        .nav-links a:hover { text-decoration: underline; }
+        .search-bar { display: flex; gap: 6px; align-items: center; }
+        .search-bar input[type="text"] { padding: 6px 10px; border: 1px solid #bbb; border-radius: 4px; min-width: 220px; font-size: 0.95em; }
+        .search-bar select { padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; background: #fff; font-size: 0.95em; }
+        .search-bar button { padding: 6px 12px; background: #0056b3; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.95em; }
+        .search-bar button:hover { background: #004494; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; margin-bottom: 25px; }
+        th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        tr.muted-row td { color: #777; }
+        a { color: #0056b3; }
+        .info-box { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; }
+        .empty-msg { background: #fff8e6; border: 1px solid #f0d58c; color: #664d03; padding: 12px 15px; margin-top: 15px; border-radius: 4px; }
+        .badge { display: inline-block; padding: 2px 8px; font-size: 0.85em; border-radius: 10px; font-weight: bold; }
+        .badge-ok { background: #e6f4ea; color: #137333; }
+        .badge-zero { background: #f1f3f4; color: #666; }
+        .grid { display: flex; gap: 40px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 300px; background: #f9f9f9; border: 1px solid #ddd; padding: 15px 20px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-links">
+            <a href="/">Início</a>
+            <a href="/cursos">Cursos</a>
+            <a href="/unidades_org">Unidades Orgânicas</a>
+            <a href="/estabelecimentos">Estabelecimentos</a>
+            <a href="/municipios">Municípios</a>
+            <a href="/distritos">Distritos</a>
+            <a href="/regioes">Regiões (NUTS)</a>
+            <a href="/areas_detalhadas">Áreas Detalhadas</a>
+            <a href="/areas_especificas">Áreas Específicas</a>
+            <a href="/areas_formacao">Áreas de Formação</a>
+        </div>
+        <form class="search-bar" action="/pesquisa" method="get">
+            <input type="text" name="q" placeholder="Pesquisar curso ou área..." value="{{ q or '' }}" required>
+            <select name="tipo" aria-label="Âmbito da pesquisa">
+                <option value="todos" {{ 'selected' if (tipo or 'todos') == 'todos' else '' }}>Cursos e Áreas</option>
+                <option value="cursos" {{ 'selected' if tipo == 'cursos' else '' }}>Apenas Cursos</option>
+                <option value="areas" {{ 'selected' if tipo == 'areas' else '' }}>Apenas Áreas</option>
+            </select>
+            <button type="submit">Pesquisar</button>
+        </form>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

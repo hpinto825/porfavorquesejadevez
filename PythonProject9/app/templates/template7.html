@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Consulta 7{% endblock %}
+{% block content %}
+<h1>7 - Cursos de Engenharia com mais de 20% de bolseiros</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Curso</th>
+            <th>Estabelecimento</th>
+            <th>Município</th>
+            <th>Bolseiros</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td><a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.Municipio }}</a></td>
+            <td>{{ row.Bolseiro }}</td>
+            <td>{{ row.Total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

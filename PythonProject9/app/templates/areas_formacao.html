@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Áreas de Formação{% endblock %}
+{% block content %}
+<h1>Lista de Áreas de Formação</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área de Formação</th>
+            <th>Áreas Específicas Associadas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr class="{{ 'muted-row' if row.TotalAreasEspecificas == 0 else '' }}">
+            <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.CodigoArea }}</a></td>
+            <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area }}</a></td>
+            <td>
+                {% if row.TotalAreasEspecificas > 0 %}
+                    <span class="badge badge-ok">{{ row.TotalAreasEspecificas }}</span>
+                {% else %}
+                    <span class="badge badge-zero">0 (sem registos)</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ area.AreaDetalhada }}{% endblock %}
+{% block content %}
+<h1>Detalhes da Área Detalhada</h1>
+<div class="info-box">
+    <p><strong>Código:</strong> {{ area.CodigoAreaDetalhada }}</p>
+    <p><strong>Área Detalhada:</strong> {{ area.AreaDetalhada }}</p>
+    <p><strong>Área Específica:</strong> 
+        {% if area.CodigoAreaEspecifica %}<a href="/areas_especificas/{{ area.CodigoAreaEspecifica }}">{{ area.AreaEspecifica or area.CodigoAreaEspecifica }}</a>{% endif %}
+    </p>
+    <p><strong>Total de Cursos:</strong> {{ cursos|length }}</p>
+</div>
+
+<h2>Cursos nesta Área Detalhada</h2>
+{% if cursos %}
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Ciclo</th>
+            <th>Ano</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in cursos %}
+        <tr>
+            <td><a href="/cursos/{{ c.CodigoCurso }}/{{ c.Ano }}/{{ c.CodigoUO }}">{{ c.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ c.CodigoCurso }}/{{ c.Ano }}/{{ c.CodigoUO }}">{{ c.Curso }}</a></td>
+            <td>{{ c.Ciclo }}</td>
+            <td>{{ c.Ano }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-msg">Esta área detalhada (código {{ area.CodigoAreaDetalhada }}) não tem cursos associados na base de dados.</p>
+{% endif %}
+<p><a href="/areas_detalhadas">&larr; Voltar às Áreas Detalhadas</a></p>
+{% endblock %}

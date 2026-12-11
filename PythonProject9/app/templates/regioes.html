@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Regiões (NUTS){% endblock %}
+{% block content %}
+<h1>Lista de Regiões (NUTS)</h1>
+<table>
+    <thead>
+        <tr>
+            <th>NUTS ID</th>
+            <th>NUTS II</th>
+            <th>NUTS III</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/regioes/{{ row.NUTSId }}">{{ row.NUTSId }}</a></td>
+            <td><a href="/regioes/{{ row.NUTSId }}">{{ row.NUTS_II }}</a></td>
+            <td><a href="/regioes/{{ row.NUTSId }}">{{ row.NUTS_III }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

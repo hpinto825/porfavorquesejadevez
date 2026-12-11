@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Bases de Dados</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script type=text/javascript src=https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS-MML_HTMLorMML></script>
+</head>
+<body>
+<h1 id="desenvolvimento-da-aplicação-python">Desenvolvimento da
+aplicação Python</h1>
+<h2 id="instalação-de-software">Instalação de software</h2>
+<p>Precisa de ter o Python 3 e o gestor de pacotes pip instalados.
+Experimente executar <code>python3 --version</code> e
+<code>pip3 --version</code> para saber se já estão instalados. Em caso
+negativo, pode, por exemplo, em Ubuntu executar:</p>
+<pre><code>sudo apt-get install python3 python3-pip python3-venv</code></pre>
+<p>Tendo Python 3 e pip instalados, recomenda-se que instale o Flask no
+contexto de um <a
+href="https://docs.python.org/3/library/venv.html">ambiente virtual
+Python</a>:</p>
+<pre><code>python3 -m venv venv
+source venv/bin/activate
+pip3 install Flask</code></pre>
+<p>Nota: o comando acima de ativação
+(<code>source venv/bin/activate</code>) deve ser executado em cada novo
+terminal para invocar o Python com Flask instalado.</p>
+<h2 id="configuração-de-acesso-à-bd">Configuração de acesso à BD</h2>
+<p>Edite o ficheiro <code>db.py</code> no que se refere à configuração
+da sua BD, modificando o parâmetro <code>DB_FILE</code>, que indica o
+ficheiro da base de dados. Esse ficheiro deve residir na mesma pasta que
+o ficheiro <code>app.py</code>.</p>
+<p>Configurado o parâmetro <code>DB_FILE</code>, teste o acesso
+executando:</p>
+<pre><code>python3 test_db_connection.py NOME_DE_UMA_TABELA</code></pre>
+<p>Se a configuração do acesso à BD estiver correta, deverá ser listado
+o conteúdo da tabela <code>NOME_DE_UMA_TABELA</code>. Por exemplo, se a
+BD configurada fosse a da bilheteira (Ficha 5) e quiséssemos listar a
+tabela <code>artistas</code>:</p>
+<pre><code>$ python3 test_db_connection.py artistas
+10 results ...
+[(&#39;NIF&#39;, 203304125), (&#39;NOME&#39;, &#39;Pedro Burmester&#39;), (&#39;D_NASCE&#39;, &#39;1968-02-23&#39;), (&#39;TIPO&#39;, &#39;pianista&#39;)]
+[(&#39;NIF&#39;, 203608991), (&#39;NOME&#39;, &#39;Jorge Palma&#39;), (&#39;D_NASCE&#39;, &#39;1960-01-11&#39;), (&#39;TIPO&#39;, &#39;pianista&#39;)]
+[(&#39;NIF&#39;, 204331998), (&#39;NOME&#39;, &#39;Jose Lobo&#39;), (&#39;D_NASCE&#39;, &#39;1955-12-03&#39;), (&#39;TIPO&#39;, &#39;maestro&#39;)]
+[(&#39;NIF&#39;, 204783229), (&#39;NOME&#39;, &#39;Sergio Godinho&#39;), (&#39;D_NASCE&#39;, &#39;1945-04-25&#39;), (&#39;TIPO&#39;, &#39;cantor&#39;)]
+[(&#39;NIF&#39;, 204949576), (&#39;NOME&#39;, &#39;Joan Baez&#39;), (&#39;D_NASCE&#39;, &#39;1944-08-15&#39;), (&#39;TIPO&#39;, &#39;cantor&#39;)]
+[(&#39;NIF&#39;, 205843223), (&#39;NOME&#39;, &#39;Miguel Santos&#39;), (&#39;D_NASCE&#39;, &#39;1980-03-26&#39;), (&#39;TIPO&#39;, &#39;musico&#39;)]
+[(&#39;NIF&#39;, 205923490), (&#39;NOME&#39;, &#39;Ana Bacalhau&#39;), (&#39;D_NASCE&#39;, &#39;1985-12-13&#39;), (&#39;TIPO&#39;, &#39;cantor&#39;)]
+[(&#39;NIF&#39;, 207659130), (&#39;NOME&#39;, &#39;Luis Costa&#39;), (&#39;D_NASCE&#39;, &#39;1980-11-03&#39;), (&#39;TIPO&#39;, &#39;maestro&#39;)]
+[(&#39;NIF&#39;, 208485301), (&#39;NOME&#39;, &#39;Nuno Medeiros&#39;), (&#39;D_NASCE&#39;, &#39;1979-04-11&#39;), (&#39;TIPO&#39;, &#39;cantor&#39;)]
+[(&#39;NIF&#39;, 209884332), (&#39;NOME&#39;, &#39;Joana Pereira&#39;), (&#39;D_NASCE&#39;, &#39;1990-09-28&#39;), (&#39;TIPO&#39;, &#39;pianista&#39;)]</code></pre>
+<h2 id="execução-do-servidor-da-aplicação">Execução do servidor da
+aplicação</h2>
+<p>Depois de configurar a BD como descrito acima, pode agora iniciar o
+servidor da aplicação executando <code>python3 server.py</code>:</p>
+<pre><code>$ python3 server.py
+ * Serving Flask app &#39;app&#39;
+ * Debug mode: off
+2026-10-28 18:03:59 - INFO - WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:9000
+ * Running on http://192.168.86.103:9000
+2026-10-28 18:03:59 - INFO - Press CTRL+C to quit</code></pre>
+<p>De seguida, abra no seu browser
+<strong>http://127.0.0.1:9000</strong> ou
+<strong>http://localhost:9000</strong>. Deverá ver uma página com uma
+mensagem <strong>Hello World!</strong>, da forma ilustrada na imagem a
+seguir.</p>
+<p><img src="static/app_screenshot.png" /></p>
+<h2 id="programação">Programação</h2>
+<p>A estrutura deverá ser similar à da aplicação MovieStreamApp que será
+abordada nas aulas teóricas. Pode consultar a propósito <a
+href="https://github.com/edrdo/MovieStreamApp">slides e código no
+GitHub</a>.</p>
+<p>Deve editar o código Python da aplicação em <code>app.py</code>. Cada
+“endpoint” da aplicação deve efetuar uma ou mais interrogações à base de
+dados e utilizar os dados obtidos para gerar HTML usando templates
+Jinja. Deve colocar os templates de geração de HTML (um por “endpoint”)
+na pasta <code>templates</code>. Por exemplo, para a informação de um
+filme via “endpoint” <code>/movies/&lt;int:id&gt;</code> consulte:</p>
+<ul>
+<li><a
+href="https://github.com/edrdo/MovieStreamApp/blob/master/app.py#L46">Código
+no método <code>get_movie</code> em app.py</a></li>
+<li><a
+href="https://github.com/edrdo/MovieStreamApp/blob/master/templates/movie.html">Template
+em <code>templates/movie.html</code></a></li>
+</ul>
+<p>Lembre-se de usar <a
+href="https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">instruções
+parametrizadas</a> para inibir injeção de SQL.</p>
+<h3
+id="sumário-das-principais-tags-usadas-no-código-da-moviestreamapp">Sumário
+das principais “tags” usadas no código da MovieStreamApp</h3>
+<h4 id="jinja">Jinja</h4>
+<ul>
+<li><code>{{ x.attr }}</code> : expande para valor de atributo
+<code>attr</code> para variável <code>x</code> - <a
+href="https://jinja.palletsprojects.com/en/stable/templates/#variables">[ver
+documentação]</a></li>
+<li><code>{% for x in items %} ... {% endfor %}</code>: iteração
+<code>for</code> sobre lista de valores <code>items</code> <a
+href="https://jinja.palletsprojects.com/en/stable/templates/#for">[ver
+documentação]</a></li>
+</ul>
+<h4 id="html-com-apontadores-para-tutorial-w3schools">HTML (com
+apontadores para tutorial W3Schools)</h4>
+<ul>
+<li><code>&lt;a href ...&gt;</code>: <a
+href="https://www.w3schools.com/html/html_links.asp">links</a></li>
+<li><code>&lt;table&gt; &lt;th&gt; &lt;tr&gt; &lt;td&gt;</code>: <a
+href="https://www.w3schools.com/html/html_tables.asp">formatação de
+tabelas</a></li>
+<li><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>
+<code>&lt;li&gt;</code>: <a
+href="https://www.w3schools.com/html/html_lists.asp">formatação de
+listas</a></li>
+<li><code>&lt;h1&gt;, &lt;h2&gt;, ...</code>: <a
+href="https://www.w3schools.com/html/html_headings.asp">cabeçalhos de
+nível 1, 2, …</a></li>
+<li><code>&lt;p&gt;</code>: <a
+href="https://www.w3schools.com/html/html_paragraphs.asp">parágrafos</a></li>
+<li><code>&lt;b&gt;, &lt;i&gt;, ...</code>: <a
+href="https://www.w3schools.com/html/html_formatting.asp">formatação de
+texto em negrito, itálico, …</a></li>
+</ul>
+<h2 id="mais-referências">Mais referências</h2>
+<ul>
+<li>HTML:
+<ul>
+<li><a href="https://www.w3schools.com/html/default.asp">W3Schools -
+tutorial simples</a></li>
+<li><a
+href="https://developer.mozilla.org/en-US/docs/Web/HTML">referência da
+Mozilla</a></li>
+</ul></li>
+<li>Bibliotecas:
+<ul>
+<li><a
+href="https://docs.python.org/3/library/sqlite3.html">sqlite3</a></li>
+<li><a
+href="https://flask.palletsprojects.com/en/stable/">Flask</a></li>
+<li><a
+href="https://jinja.palletsprojects.com/en/stable/templates/">Jinja
+templates</a></li>
+</ul></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Consulta 8{% endblock %}
+{% block content %}
+<h1>8 - Total de cursos e alunos por estabelecimento</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Estabelecimento</th>
+            <th>Total de Cursos</th>
+            <th>Total de Alunos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td>{{ row.TotalCursos }}</td>
+            <td>{{ row.TotalAlunos }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

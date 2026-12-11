@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Unidades Orgânicas{% endblock %}
+{% block content %}
+<h1>Lista de Unidades Orgânicas</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código UO</th>
+            <th>Unidade Orgânica</th>
+            <th>Estabelecimento</th>
+            <th>Município</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/unidades_org/{{ row.CodigoUO }}">{{ row.CodigoUO }}</a></td>
+            <td><a href="/unidades_org/{{ row.CodigoUO }}">{{ row.UnidadeOrg }}</a></td>
+            <td>
+                {% if row.CodigoEst %}
+                <a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento or row.CodigoEst }}</a>
+                {% endif %}
+            </td>
+            <td>
+                {% if row.CodigoMunicipio %}
+                <a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.Municipio or row.CodigoMunicipio }}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Consulta 9{% endblock %}
+{% block content %}
+<h1>9 - Cursos de áreas onde todos têm menos de 100 estrangeiros</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Curso</th>
+            <th>Estabelecimento</th>
+            <th>Área de Formação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

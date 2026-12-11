@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ curso.Curso }}{% endblock %}
+{% block content %}
+<h1>Detalhes do Curso</h1>
+<div class="info-box">
+    <p><strong>Código do Curso:</strong> {{ curso.CodigoCurso }}</p>
+    <p><strong>Nome do Curso:</strong> {{ curso.Curso }}</p>
+    <p><strong>Ciclo de Estudos:</strong> {{ curso.Ciclo }}</p>
+    {% if curso.Ano %}<p><strong>Ano Letivo:</strong> {{ curso.Ano }}</p>{% endif %}
+    <p><strong>Unidade Orgânica:</strong> 
+        {% if curso.CodigoUO %}<a href="/unidades_org/{{ curso.CodigoUO }}">{{ curso.UnidadeOrg or curso.CodigoUO }}</a>{% endif %}
+    </p>
+    <p><strong>Estabelecimento:</strong> 
+        {% if curso.CodigoEst %}<a href="/estabelecimentos/{{ curso.CodigoEst }}">{{ curso.Estabelecimento or curso.CodigoEst }}</a>{% endif %}
+    </p>
+    <p><strong>Área Detalhada:</strong> 
+        {% if curso.CodigoAreaDetalhada %}<a href="/areas_detalhadas/{{ curso.CodigoAreaDetalhada }}">{{ curso.AreaDetalhada or curso.CodigoAreaDetalhada }}</a>{% endif %}
+    </p>
+    <p><strong>Total de Alunos:</strong> {{ curso.Total }}</p>
+    <p><strong>Homens:</strong> {{ curso.Homens }}</p>
+    <p><strong>Mulheres:</strong> {{ curso.Mulheres }}</p>
+    <p><strong>Estudantes Portugueses:</strong> {{ curso.Portugues }}</p>
+    <p><strong>Estudantes Estrangeiros:</strong> {{ curso.Estrangeiro }}</p>
+    <p><strong>Bolseiros:</strong> {{ curso.Bolseiro }}</p>
+</div>
+<p><a href="/cursos">&larr; Voltar à lista de Cursos</a></p>
+{% endblock %}

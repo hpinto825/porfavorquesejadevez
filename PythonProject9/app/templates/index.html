@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Início - Base de Dados Ensino Superior{% endblock %}
+{% block content %}
+<h1>Exploração da Base de Dados — Ensino Superior</h1>
+
+<div class="grid">
+    <div class="card">
+        <h2>Tabelas (Entidades)</h2>
+        <ul>
+            <li><a href="/cursos">Cursos</a> ({{ stats.cursos }})</li>
+            <li><a href="/unidades_org">Unidades Orgânicas</a> ({{ stats.unidades_org }})</li>
+            <li><a href="/estabelecimentos">Estabelecimentos</a> ({{ stats.estabelecimentos }})</li>
+            <li><a href="/municipios">Municípios</a> ({{ stats.municipios }})</li>
+            <li><a href="/distritos">Distritos</a> ({{ stats.distritos }})</li>
+            <li><a href="/regioes">Regiões (NUTS)</a> ({{ stats.regioes }})</li>
+            <li><a href="/areas_detalhadas">Áreas Detalhadas</a> ({{ stats.areas_detalhadas }})</li>
+            <li><a href="/areas_especificas">Áreas Específicas</a> ({{ stats.areas_especificas }})</li>
+            <li><a href="/areas_formacao">Áreas de Formação</a> ({{ stats.areas_formacao }})</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Consultas SQL (Interrogações)</h2>
+        <ul>
+            <li><a href="/1">1 - Nome do curso e ciclo de estudos</a></li>
+            <li><a href="/2">2 - Cursos com mais de 500 alunos</a></li>
+            <li><a href="/3">3 - Cursos com mais de 70% de mulheres</a></li>
+            <li><a href="/4">4 - Cursos de Matemática no regime público</a></li>
+            <li><a href="/5">5 - Cursos com mais de 200 estudantes estrangeiros</a></li>
+            <li><a href="/6">6 - Cursos de Artes e humanidades em 2019/2020</a></li>
+            <li><a href="/7">7 - Cursos de Engenharia com mais de 20% de bolseiros</a></li>
+            <li><a href="/8">8 - Total de cursos e alunos por estabelecimento</a></li>
+            <li><a href="/9">9 - Cursos de áreas onde todos têm menos de 100 estrangeiros</a></li>
+            <li><a href="/10">10 - Percentagem de estrangeiros por curso (&gt; 100 alunos)</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

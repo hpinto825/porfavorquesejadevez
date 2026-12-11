@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Consulta 5{% endblock %}
+{% block content %}
+<h1>5 - Cursos com mais de 200 estudantes estrangeiros</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Curso</th>
+            <th>Estabelecimento</th>
+            <th>Município</th>
+            <th>Distrito</th>
+            <th>Estrangeiros</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td><a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.Municipio }}</a></td>
+            <td><a href="/distritos/{{ row.CodigoDistrito }}">{{ row.Distrito }}</a></td>
+            <td>{{ row.Estrangeiro }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

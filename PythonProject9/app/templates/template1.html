@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Consulta 1{% endblock %}
+{% block content %}
+<h1>1 - Nome do curso e ciclo de estudos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Curso</th>
+            <th>Ciclo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td>{{ row.Ciclo }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

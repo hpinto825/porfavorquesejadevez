@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ area.AreaEspecifica }}{% endblock %}
+{% block content %}
+<h1>Detalhes da Área Específica</h1>
+<div class="info-box">
+    <p><strong>Código:</strong> {{ area.CodigoAreaEspecifica }}</p>
+    <p><strong>Área Específica:</strong> {{ area.AreaEspecifica }}</p>
+    <p><strong>Área de Formação:</strong> 
+        {% if area.CodigoArea %}<a href="/areas_formacao/{{ area.CodigoArea }}">{{ area.Area or area.CodigoArea }}</a>{% endif %}
+    </p>
+    <p><strong>Total de Áreas Detalhadas:</strong> {{ areas_detalhadas|length }}</p>
+</div>
+
+<h2>Áreas Detalhadas</h2>
+{% if areas_detalhadas %}
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área Detalhada</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ad in areas_detalhadas %}
+        <tr>
+            <td><a href="/areas_detalhadas/{{ ad.CodigoAreaDetalhada }}">{{ ad.CodigoAreaDetalhada }}</a></td>
+            <td><a href="/areas_detalhadas/{{ ad.CodigoAreaDetalhada }}">{{ ad.AreaDetalhada }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-msg">Esta área específica (código {{ area.CodigoAreaEspecifica }}) não tem áreas detalhadas associadas na base de dados.</p>
+{% endif %}
+<p><a href="/areas_especificas">&larr; Voltar às Áreas Específicas</a></p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<h1>Lista de Cursos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Ciclo</th>
+            <th>Ano</th>
+            <th>Unidade Orgânica</th>
+            <th>Área Detalhada</th>
+            <th>Total Alunos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td>{{ row.Ciclo }}</td>
+            <td>{{ row.Ano }}</td>
+            <td>
+                {% if row.CodigoUO %}
+                <a href="/unidades_org/{{ row.CodigoUO }}">{{ row.UnidadeOrg or row.CodigoUO }}</a>
+                {% endif %}
+            </td>
+            <td>
+                {% if row.CodigoAreaDetalhada %}
+                <a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.AreaDetalhada or row.CodigoAreaDetalhada }}</a>
+                {% endif %}
+            </td>
+            <td>{{ row.Total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

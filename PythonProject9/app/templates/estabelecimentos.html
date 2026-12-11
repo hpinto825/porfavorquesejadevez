@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Estabelecimentos{% endblock %}
+{% block content %}
+<h1>Lista de Estabelecimentos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Estabelecimento</th>
+            <th>Regime</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.CodigoEst }}</a></td>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td>{{ row.Regime }}</td>
+            <td>{{ row.Tipo }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

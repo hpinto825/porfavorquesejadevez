@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Áreas Específicas{% endblock %}
+{% block content %}
+<h1>Lista de Áreas Específicas</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área Específica</th>
+            <th>Área de Formação</th>
+            <th>Áreas Detalhadas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr class="{{ 'muted-row' if row.TotalAreasDetalhadas == 0 else '' }}">
+            <td><a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.CodigoAreaEspecifica }}</a></td>
+            <td><a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.AreaEspecifica }}</a></td>
+            <td>
+                {% if row.CodigoArea %}
+                <a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area or row.CodigoArea }}</a>
+                {% endif %}
+            </td>
+            <td>
+                {% if row.TotalAreasDetalhadas > 0 %}
+                    <span class="badge badge-ok">{{ row.TotalAreasDetalhadas }}</span>
+                {% else %}
+                    <span class="badge badge-zero">0 (sem registos)</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

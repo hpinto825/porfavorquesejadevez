@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ uo.UnidadeOrg }}{% endblock %}
+{% block content %}
+<h1>Detalhes da Unidade Orgânica</h1>
+<div class="info-box">
+    <p><strong>Código UO:</strong> {{ uo.CodigoUO }}</p>
+    <p><strong>Unidade Orgânica:</strong> {{ uo.UnidadeOrg }}</p>
+    <p><strong>Estabelecimento:</strong> 
+        {% if uo.CodigoEst %}<a href="/estabelecimentos/{{ uo.CodigoEst }}">{{ uo.Estabelecimento or uo.CodigoEst }}</a>{% endif %}
+    </p>
+    <p><strong>Município:</strong> 
+        {% if uo.CodigoMunicipio %}<a href="/municipios/{{ uo.CodigoMunicipio }}">{{ uo.Municipio or uo.CodigoMunicipio }}</a>{% endif %}
+    </p>
+</div>
+
+<h2>Cursos desta Unidade Orgânica</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Ciclo</th>
+            <th>Ano</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in cursos %}
+        <tr>
+            <td><a href="/cursos/{{ c.CodigoCurso }}/{{ c.Ano }}/{{ c.CodigoUO }}">{{ c.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ c.CodigoCurso }}/{{ c.Ano }}/{{ c.CodigoUO }}">{{ c.Curso }}</a></td>
+            <td>{{ c.Ciclo }}</td>
+            <td>{{ c.Ano }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><a href="/unidades_org">&larr; Voltar às Unidades Orgânicas</a></p>
+{% endblock %}

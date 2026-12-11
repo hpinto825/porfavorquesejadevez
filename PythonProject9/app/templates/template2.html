@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Consulta 2{% endblock %}
+{% block content %}
+<h1>2 - Cursos com mais de 500 alunos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Curso</th>
+            <th>Ciclo</th>
+            <th>Total de Alunos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}/{{ row.Ano }}/{{ row.CodigoUO }}">{{ row.Curso }}</a></td>
+            <td>{{ row.Ciclo }}</td>
+            <td>{{ row.Total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ area.Area }}{% endblock %}
+{% block content %}
+<h1>Detalhes da Área de Formação</h1>
+<div class="info-box">
+    <p><strong>Código:</strong> {{ area.CodigoArea }}</p>
+    <p><strong>Área de Formação:</strong> {{ area.Area }}</p>
+    <p><strong>Total de Áreas Específicas:</strong> {{ areas_especificas|length }}</p>
+</div>
+
+<h2>Áreas Específicas</h2>
+{% if areas_especificas %}
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área Específica</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ae in areas_especificas %}
+        <tr>
+            <td><a href="/areas_especificas/{{ ae.CodigoAreaEspecifica }}">{{ ae.CodigoAreaEspecifica }}</a></td>
+            <td><a href="/areas_especificas/{{ ae.CodigoAreaEspecifica }}">{{ ae.AreaEspecifica }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-msg">Esta área de formação (código {{ area.CodigoArea }}) não tem áreas específicas associadas na base de dados.</p>
+{% endif %}
+<p><a href="/areas_formacao">&larr; Voltar às Áreas de Formação</a></p>
+{% endblock %}

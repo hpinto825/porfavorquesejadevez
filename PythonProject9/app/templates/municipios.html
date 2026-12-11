@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Municípios{% endblock %}
+{% block content %}
+<h1>Lista de Municípios</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Município</th>
+            <th>Distrito</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.CodigoMunicipio }}</a></td>
+            <td><a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.Municipio }}</a></td>
+            <td>
+                {% if row.CodigoDistrito %}
+                <a href="/distritos/{{ row.CodigoDistrito }}">{{ row.Distrito or row.CodigoDistrito }}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

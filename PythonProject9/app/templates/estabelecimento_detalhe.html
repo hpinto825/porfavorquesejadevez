@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ est.Estabelecimento }}{% endblock %}
+{% block content %}
+<h1>Detalhes do Estabelecimento</h1>
+<div class="info-box">
+    <p><strong>Código:</strong> {{ est.CodigoEst }}</p>
+    <p><strong>Estabelecimento:</strong> {{ est.Estabelecimento }}</p>
+    <p><strong>Regime:</strong> {{ est.Regime }}</p>
+    <p><strong>Tipo:</strong> {{ est.Tipo }}</p>
+</div>
+
+<h2>Unidades Orgânicas</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código UO</th>
+            <th>Unidade Orgânica</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in unidades %}
+        <tr>
+            <td><a href="/unidades_org/{{ u.CodigoUO }}">{{ u.CodigoUO }}</a></td>
+            <td><a href="/unidades_org/{{ u.CodigoUO }}">{{ u.UnidadeOrg }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><a href="/estabelecimentos">&larr; Voltar aos Estabelecimentos</a></p>
+{% endblock %}
